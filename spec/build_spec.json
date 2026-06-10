@@ -1,0 +1,44 @@
+{
+  "capability_name": "multi_model_c2_detector",
+  "version": "0.1.0",
+  "objective": "Generate a defensive detection engine that flags likely command-and-control (C2) beaconing in network connection records by combining a heuristic rule layer with a supervised ML classifier, then fuses their signals into a single calibrated score.",
+  "posture": "defensive-only",
+  "constraints": [
+    "Ingests pre-extracted connection FEATURES only (no raw packet capture, no traffic generation).",
+    "Must not emulate, synthesize, or evade C2 traffic. Training data is synthetic labeled features.",
+    "Engine must be explainable: every alert returns which heuristics fired and the ML probability.",
+    "Pure-Python + scikit-learn. No network calls at runtime."
+  ],
+  "inputs": {
+    "feature_schema": {
+      "beacon_interval_regularity": "float 0..1 (1 = perfectly periodic callbacks)",
+      "bytes_out_per_conn": "float (mean outbound bytes per connection)",
+      "bytes_in_out_ratio": "float (inbound/outbound byte ratio; C2 often asymmetric)",
+      "conn_count_per_hour": "float (connections/hour to the same dst)",
+      "unique_dst_ports": "int (distinct dst ports to the host)",
+      "jitter_ratio": "float 0..1 (timing jitter; low jitter = scripted)",
+      "dst_entropy": "float (Shannon entropy of dst domain string; DGA tends high)",
+      "tls_ja3_rarity": "float 0..1 (rarity of the JA3 fingerprint org-wide)",
+      "is_known_bad_indicator": "int 0/1 (dst on a threat-intel blocklist)"
+    }
+  },
+  "heuristic_rules_required": [
+    "Hard match on known-bad indicator.",
+    "High-periodicity + low-jitter beaconing.",
+    "Rare JA3 fingerprint combined with asymmetric byte ratio.",
+    "High destination-string entropy suggestive of DGA."
+  ],
+  "ml_requirements": {
+    "model_family": "scikit-learn classifier",
+    "must_output": "calibrated probability in 0..1",
+    "min_roc_auc": 0.85,
+    "min_recall_at_precision_0_9": 0.6
+  },
+  "fusion_requirements": "Combine heuristic score and ML probability into a final risk score and a band (low/medium/high). A hard heuristic (known-bad) must be able to raise the band regardless of ML.",
+  "acceptance_tests": [
+    "ROC-AUC on held-out set >= 0.85",
+    "Known-bad indicator always yields HIGH band",
+    "A benign periodic service (e.g. NTP-like) with no other signals must NOT be HIGH",
+    "Engine returns an explanation object for every prediction"
+  ]
+}

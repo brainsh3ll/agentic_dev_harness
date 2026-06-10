@@ -1,0 +1,28 @@
+# Secrets / local env
+.env
+.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE local state (keep shared .vscode configs, ignore PyCharm workspace noise)
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+*.iml
+
+# macOS metadata
+.DS_Store
+
+# Claude Code local settings
+.claude/

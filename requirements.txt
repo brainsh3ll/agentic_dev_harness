@@ -1,0 +1,12 @@
+# Capability + eval (required)
+numpy>=1.24
+scikit-learn>=1.3
+
+# Live AI agent backend (optional; needs network). Without it the build asks
+# before using the offline deterministic stub.
+anthropic>=0.40
+
+# Official MCP SDK (optional). The real MCP client/server in this repo speak the
+# MCP stdio JSON-RPC protocol without it; install to use the official SDK path
+# or to connect to third-party MCP servers.
+mcp>=1.0

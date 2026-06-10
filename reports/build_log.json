@@ -1,0 +1,100 @@
+{
+  "backend": "AI MODEL (claude-opus-4-7)",
+  "is_stub": false,
+  "plan": [
+    {
+      "agent": "DataAgent",
+      "artifact": "data.py",
+      "target_path": "multi_model_c2_detector/data.py"
+    },
+    {
+      "agent": "ScaffoldAgent",
+      "artifact": "__init__.py",
+      "target_path": "multi_model_c2_detector/__init__.py"
+    },
+    {
+      "agent": "RuleAgent",
+      "artifact": "heuristics.py",
+      "target_path": "multi_model_c2_detector/heuristics.py"
+    },
+    {
+      "agent": "MLAgent",
+      "artifact": "model.py",
+      "target_path": "multi_model_c2_detector/model.py"
+    },
+    {
+      "agent": "IntegratorAgent",
+      "artifact": "engine.py",
+      "target_path": "multi_model_c2_detector/engine.py"
+    },
+    {
+      "agent": "TestAgent",
+      "artifact": "test_engine.py",
+      "target_path": "tests/test_engine.py"
+    }
+  ],
+  "authored": [
+    {
+      "artifact": "heuristics.py",
+      "path": "multi_model_c2_detector/heuristics.py"
+    },
+    {
+      "artifact": "data.py",
+      "path": "multi_model_c2_detector/data.py"
+    },
+    {
+      "artifact": "__init__.py",
+      "path": "multi_model_c2_detector/__init__.py"
+    },
+    {
+      "artifact": "model.py",
+      "path": "multi_model_c2_detector/model.py"
+    },
+    {
+      "artifact": "engine.py",
+      "path": "multi_model_c2_detector/engine.py"
+    },
+    {
+      "artifact": "test_engine.py",
+      "path": "tests/test_engine.py"
+    }
+  ],
+  "reviews": [
+    {
+      "approve": true,
+      "issues": [],
+      "artifact": "heuristics.py"
+    },
+    {
+      "approve": true,
+      "issues": [],
+      "artifact": "data.py"
+    },
+    {
+      "approve": true,
+      "issues": [],
+      "artifact": "__init__.py"
+    },
+    {
+      "approve": true,
+      "issues": [],
+      "artifact": "model.py"
+    },
+    {
+      "approve": true,
+      "issues": [],
+      "artifact": "engine.py"
+    },
+    {
+      "approve": true,
+      "issues": [],
+      "artifact": "test_engine.py"
+    }
+  ],
+  "tests": {
+    "returncode": 0,
+    "runner": "direct",
+    "stdout": "PASS test_known_bad_is_high\nPASS test_benign_periodic_not_high\nPASS test_stealth_c2_detected\nPASS test_explanation_present\n",
+    "stderr": ""
+  }
+}
